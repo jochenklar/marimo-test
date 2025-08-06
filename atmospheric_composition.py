@@ -19,17 +19,17 @@ def _():
 @app.cell
 def _(data_path, urllib):
     for url in [
-        'https://files.isimip.org/ISIMIP3a/InputData/climate/atmosphere_composition/co2/obsclim/co2_obsclim_annual_1850_2021.txt',
-        'https://files.isimip.org/ISIMIP3b/InputData/climate/atmosphere_composition/co2/picontrol/co2_picontrol_annual_1850_2014.txt',
-        'https://files.isimip.org/ISIMIP3b/InputData/climate/atmosphere_composition/co2/historical/co2_historical_annual_1850_2014.txt',
-        'https://files.isimip.org/ISIMIP3b/InputData/climate/atmosphere_composition/co2/ssp126/co2_ssp126_annual_2015_2100.txt',
-        'https://files.isimip.org/ISIMIP3b/InputData/climate/atmosphere_composition/co2/ssp370/co2_ssp370_annual_2015_2100.txt',
-        'https://files.isimip.org/ISIMIP3b/InputData/climate/atmosphere_composition/co2/ssp585/co2_ssp585_annual_2015_2100.txt'
+        'ISIMIP3a/InputData/climate/atmosphere_composition/co2/obsclim/co2_obsclim_annual_1850_2021.txt',
+        'ISIMIP3b/InputData/climate/atmosphere_composition/co2/picontrol/co2_picontrol_annual_1850_2014.txt',
+        'ISIMIP3b/InputData/climate/atmosphere_composition/co2/historical/co2_historical_annual_1850_2014.txt',
+        'ISIMIP3b/InputData/climate/atmosphere_composition/co2/ssp126/co2_ssp126_annual_2015_2100.txt',
+        'ISIMIP3b/InputData/climate/atmosphere_composition/co2/ssp370/co2_ssp370_annual_2015_2100.txt',
+        'ISIMIP3b/InputData/climate/atmosphere_composition/co2/ssp585/co2_ssp585_annual_2015_2100.txt'
         ]:
             file_path = data_path / url.split('/')[-1]
             if not file_path.exists():
                 file_path.parent.mkdir(exist_ok=True)
-                urllib.request.urlretrieve(url, file_path)
+                urllib.request.urlretrieve(f'https://files.isimip.org/{url}', file_path)
     return
 
 
@@ -121,11 +121,6 @@ def _(alt, future_chart, historical_chart):
     alt.vconcat(historical_chart, future_chart).resolve_scale(x='shared', y='shared').add_params(
         alt.selection_interval(bind='scales', name='zoom')
     )
-    return
-
-
-@app.cell
-def _():
     return
 
 

@@ -12,5 +12,5 @@ Usage
 -----
 
 ```bash
-marimo edit marimo edit atmospheric_composition.py
+marimo edit atmospheric_composition.py
 ```
